@@ -1,16 +1,11 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { Galeria } from "@/app/landing/Galeria";
-import { ZDJECIA_JWK26 } from "@/app/landing/zdjeciaJwk26";
-
-/** Formularz ewaluacyjny (Google Forms), deadline 01.11.2026 23:59 - od Mikołaja 29.10. */
-const FORMULARZ = "https://forms.gle/X8Ru9Z7jr2YEtg488";
 
 /**
  * Zaślepka apki po wyjeździe (2026-10-27, „wygaś wszystko”). Wszystkie ekrany
- * apki poza panelem admina przekierowują tutaj (`gate.ts`); strona główna
- * zostaje bez zmian. Zdjęcia widzi tylko przyjęty uczestnik - lecą
- * z prywatnego bucketu trasą feedu z sesją. Dawny ranking: historia gita.
+ * apki poza panelem admina przekierowują tutaj (`gate.ts`). Galeria zdjęć
+ * uczestników zniknęła razem z czyszczeniem bazy (2026-12-21) - zdjęcia są
+ * w archiwum poza repo. Dawny ranking i galeria: historia gita.
  */
 export default async function Podziekowanie() {
   const supabase = await createClient();
@@ -20,7 +15,6 @@ export default async function Podziekowanie() {
   const { data: profil } = user
     ? await supabase.from("profiles").select("status, role").eq("id", user.id).maybeSingle()
     : { data: null };
-  const uczestnik = profil?.status === "approved";
   const admin = profil?.role === "admin";
 
   return (
@@ -38,29 +32,14 @@ export default async function Podziekowanie() {
         </p>
       </header>
 
-      <section className="szklo mx-auto grid w-full max-w-md gap-3 rounded-lg px-5 py-6 text-center">
+      <section className="szklo mx-auto grid w-full max-w-md gap-2 rounded-lg px-5 py-6 text-center">
         <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-krew-jasna">Ewaluacja</p>
-        <p className="font-tytul text-xl text-kosc">Wypełnij formularz ewaluacyjny</p>
+        <p className="font-tytul text-xl text-kosc">Dziękujemy za Wasze opinie!</p>
         <p className="text-sm leading-relaxed text-dym">
-          Kilka minut, a bardzo nam pomoże zrobić następny Wyjazd jeszcze lepiej.{" "}
-          <strong className="text-kosc">Masz czas do 1 listopada, 23:59.</strong>
+          Formularz ewaluacyjny jest już zamknięty. Wszystkie odpowiedzi pomogą nam zrobić następny Wyjazd jeszcze
+          lepiej.
         </p>
-        <a
-          href={FORMULARZ}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="szklo-plynne szklo-plynne-krew mt-1 flex min-h-12 w-full items-center justify-center rounded-full px-5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-krew"
-        >
-          Otwórz formularz
-        </a>
       </section>
-
-      {uczestnik && (
-        <section>
-          <h2 className="mb-4 px-1 text-xs uppercase tracking-[0.14em] text-dym">Tak było na JWK 2026</h2>
-          <Galeria zdjecia={ZDJECIA_JWK26} etykieta="Zdjęcia z JWK 2026" ciemna />
-        </section>
-      )}
 
       <footer className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-dym">
         {admin && (
