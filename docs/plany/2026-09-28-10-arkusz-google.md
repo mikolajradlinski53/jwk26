@@ -8,7 +8,7 @@ pul, wszystkie zgłoszenia, dane wrażliwe osobno. Sekret w tabeli `sekrety` bez
 grantów. Skrypt GAS (`gas/arkusz.gs`) co 5 minut nadpisuje trzy zakładki,
 rozbrajając wartości, które Sheets wykonałby jako formuły.
 
-**Spec:** `docs/superpowers/specs/2026-09-28-mapa-mechanizmow-design.md` §3 „10".
+**Spec:** `docs/specyfikacje/2026-09-28-mapa-mechanizmow-design.md` §3 „10".
 
 ## Task 1: Eksport w bazie — zrobione
 

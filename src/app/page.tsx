@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Liscie } from "./landing/Liscie";
 import { Kontener } from "./landing/Kontener";
-import { SekcjaNaglowek } from "./landing/SekcjaNaglowek";
 import { Partner } from "./landing/Partner";
 import { Galeria } from "./landing/Galeria";
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf3e7",
+  themeColor: "#5c1f10",
   viewportFit: "cover",
 };
 
@@ -48,26 +48,51 @@ export default async function Podziekowanie({
       <Liscie />
 
       <div className="relative z-10">
-        <section className="bg-noc px-4 pb-16 pt-[max(4.5rem,env(safe-area-inset-top))] text-center text-kosc">
-          <Kontener>
-            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-krew-jasna">
-              Jesienny Wyjazd Komisji · Karpacz · 23-25 października 2026
-            </p>
-            <h1 className="mt-4 font-tytul text-5xl leading-[1.05] min-[600px]:text-6xl">
+        {/* Ekipa na łące nad doliną (zdjęcie z galerii). Gradient zamienia niebo
+            w jesienny zachód i trzyma pod tekstem ciemną rdzę, więc kontrast nie
+            zależy od zdjęcia; łąka i ludzie na dole zostają odsłonięci. */}
+        <section className="relative isolate flex min-h-[max(640px,88svh)] flex-col overflow-hidden bg-jesien-rdza text-center text-white">
+          <Image
+            src="/hero/hero-25.jpg"
+            alt=""
+            fill
+            preload
+            fetchPriority="high"
+            sizes="100vw"
+            className="-z-20 object-cover object-[50%_60%]"
+          />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-jesien-dynia/45 mix-blend-multiply" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,#5c1f10_0%,#8f3516_34%,rgb(168_66_28/0.92)_52%,rgb(217_122_43/0.45)_68%,transparent_84%)]"
+          />
+          <div className="mx-auto w-full max-w-4xl px-5 pb-[38svh] pt-[max(3.5rem,env(safe-area-inset-top))] min-[600px]:pt-16">
+            <Image
+              src="/logo/logo-biale.png"
+              alt="Jesienny Wyjazd Komisji"
+              width={1600}
+              height={597}
+              preload
+              className="mx-auto h-auto w-[clamp(190px,50vw,300px)]"
+            />
+            <h1 className="mt-8 text-balance font-tytul text-[clamp(2.75rem,8vw,5.5rem)] leading-[1.02]">
               Dziękujemy za wspaniały Wyjazd!
             </h1>
-            <p className="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-kosc/85">
+            <p className="mx-auto mt-5 max-w-[50ch] text-pretty text-base leading-relaxed min-[600px]:text-lg">
               JWK 2026 za nami. Dziękujemy wszystkim Uczestnikom za energię i zaangażowanie, Kadrze za
               organizację, a Partnerom Wyjazdu za wsparcie. Do zobaczenia na kolejnym JWK!
             </p>
-          </Kontener>
+            <p className="mt-5 text-sm font-bold">Karpacz, 23-25 października 2026</p>
+          </div>
         </section>
 
         <Partner />
 
         <section className="bg-jesien-karta/70 px-4 py-14">
           <Kontener wariant="szeroki">
-            <SekcjaNaglowek numer="01" nadtytul="Wspomnienia" tytul="Wróćmy na chwilę do poprzednich Wyjazdów!" />
+            <h2 className="mb-6 text-center font-tytul text-2xl text-jesien-atrament min-[600px]:text-3xl">
+              Wróćmy na chwilę do poprzednich Wyjazdów!
+            </h2>
             <Galeria />
           </Kontener>
         </section>

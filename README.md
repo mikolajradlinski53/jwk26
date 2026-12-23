@@ -1,160 +1,105 @@
-# Sekta Wyjazdowa (jwk26)
+# JWK26
 
-Webapp (PWA) dla uczestników wyjazdu samorządu UEW: ranking drużyn, bingo ze
-zdjęciami, sklepik, kasyno i gossipy. Dostęp wyłącznie dla adresów
-`@samorzad.ue.wroc.pl` po potwierdzeniu wpłaty.
+Strona i aplikacja Jesiennego Wyjazdu Komisji 2026 Samorządu Studentów
+Uniwersytetu Ekonomicznego we Wrocławiu (Karpacz, 23-25 października 2026).
 
-- Produkcja: <https://jwk26.pl> (poczta z kodami OTP przez Resend, szablony maili w panelu Supabase)
-- Spec: [`docs/superpowers/specs/2026-09-14-sekta-wyjazdowa-design.md`](docs/superpowers/specs/2026-09-14-sekta-wyjazdowa-design.md)
-- Plany: [`docs/superpowers/plans/`](docs/superpowers/plans/)
-- Poprzedni szkielet: gałąź `archive/skeleton`
+> **Projekt zakończony.** Na [jwk26.pl](https://www.jwk26.pl) zostało
+> podziękowanie dla uczestników. Aplikacja jest wyłączona, a jej kod został
+> tutaj jako punkt wyjścia dla kolejnych edycji.
+
+## Co robiła aplikacja
+
+- **Zapisy:** tury dla różnych grup, zgody, potwierdzenia przelewów, lista rezerwowa.
+- **Drużyny:** ranking punktów, głosowanie na kapitana, nazwa nadawana przez kapitana.
+- **Zabawa:** bingo ze zdjęciami, feed z postami, gra terenowa, zawody, gossipy (nominacje).
+- **Punkty:** licytacje i kasyno (sloty, blackjack, gra w kruka, wyzwania 1 na 1).
+- **Organizacja:** harmonogram, ogłoszenia z powiadomieniami push i panel administratora.
+
+## Co działa teraz
+
+| Adres | Stan |
+|---|---|
+| `/` | podziękowanie, partnerzy i zdjęcia z poprzednich edycji; nie pyta bazy o nic |
+| `/regulamin`, `/prywatnosc` | dostępne, też bez zapytań do bazy |
+| `/app` | podziękowanie dla zalogowanych |
+| `/app/admin` | panel dla administratorów, wymaga działającej bazy |
+| pozostałe `/app/*` | przekierowują na `/app` (reguła w `src/lib/supabase/gate.ts`) |
+
+Baza sama usuwa dane w terminach z polityki prywatności: zdjęcia, posty, gossipy
+i punkty po 31 stycznia 2027, zgłoszenia i konta uczestników po 31 grudnia 2027.
+
+## Struktura
+
+```
+src/app/            strona główna, logowanie, regulamin, prywatność
+src/app/landing/    sekcje strony głównej, także te sprzed Wyjazdu (dziś nieużywane)
+src/app/app/        ekrany aplikacji i panel administratora
+src/components/     wspólne elementy interfejsu
+src/lib/            logika: zapisy, punkty, gry, treść regulaminu
+supabase/migrations/  schemat bazy, uprawnienia i funkcje
+tests/              testy; tests/db wymaga bazy testowej
+scripts/            obróbka grafik i kontrola treści strony przed premierą
+gas/                arkusz Google z zapisami (Apps Script)
+docs/               specyfikacje, plany, formalności
+```
+
+Stack: Next.js 16, React 19, Supabase, Tailwind 4, Vitest, hosting na Vercelu.
 
 ## Uruchomienie
 
 ```bash
 npm install
-cp .env.example .env.local   # uzupełnij z Supabase → Project Settings → API
+cp .env.example .env.local   # klucze z Supabase: Project Settings → API
 npm run dev
 ```
 
-## Testy
+| Polecenie | Co robi |
+|---|---|
+| `npm run lint` | sprawdza kod |
+| `npm run build` | buduje wersję produkcyjną |
+| `npx vitest run --exclude "tests/db/**"` | testy bez bazy |
+| `npm test` | wszystkie testy |
 
-Chodzą przeciwko **osobnemu** projektowi Supabase (`jwk26-test`) — zakładają
-i kasują w nim użytkowników. Konfiguracja w `.env.test`, wzorzec w `.env.example`.
+Testy z `tests/db` zakładają i kasują konta, dlatego potrzebują **osobnego**
+projektu Supabase wpisanego w `.env.test`. Logowanie hasłem musi być w nim
+włączone, a `Confirm email` wyłączone. Uruchamiaj je najwyżej raz na pięć minut:
+częściej Supabase odrzuca logowania (`Request rate limit reached`).
 
-```bash
-npm test
-```
+Push na `main` wdraża stronę na produkcję przez Vercela.
 
-Projekt testowy musi mieć włączone logowanie hasłem (Authentication → Providers →
-Email, `Confirm email` wyłączone). Apka używa OTP, ale kodu z maila nie da się
-przepisać w teście automatycznym.
+## Jak to jest zbudowane
 
-**Nie uruchamiaj pakietu częściej niż raz na pięć minut.** Supabase limituje
-logowania do trzydziestu na pięć minut, a jeden przebieg zakłada i loguje
-kilkadziesiąt kont. Przy zbyt szybkim powtórzeniu testy padają na
-`AuthApiError: Request rate limit reached` — to limit usługi, nie regres w kodzie.
-Limit podnosi się w Authentication → Rate Limits.
+- **Punkty.** Saldo drużyny to zawsze suma wpisów w `points_ledger`, nigdy osobna
+  kolumna. Punkty dopisuje tylko administrator albo funkcje w bazie, więc
+  uczestnik nie doda ich sobie z przeglądarki.
+- **Dostęp.** Danych pilnują reguły RLS w bazie. `src/proxy.ts` tylko kieruje
+  ludzi na właściwe ekrany. W Next.js 16 ten plik zastępuje `middleware.ts`
+  i musi leżeć w `src/`, bo inaczej przestaje działać bez ostrzeżenia.
+- **Schemat bazy** zmieniaj wyłącznie migracjami (`npx supabase db push`), najpierw
+  na bazie testowej. Przed każdym pushem sprawdź, który projekt jest podłączony.
 
-## Migracje
+## Następna edycja
 
-Zawsze przez CLI — `db push` zapisuje w bazie, co zostało zastosowane, i nie
-wykona tego samego dwa razy. Wklejanie SQL-a do SQL Editora nie zostawia śladu
-i kończy się błędem `42710` przy drugim uruchomieniu.
+1. **Załóż nowe projekty Supabase**, produkcyjny i testowy, i wgraj migracje.
+   Jeśli zatrzymasz starą bazę, najpierw przesuń w `app_settings` terminy
+   `data_retencji_zabaw` i `data_retencji_zgloszen`. Inaczej skasuje nowe dane.
+2. **Przywróć stronę i aplikację.** Wersja z zapisami jest w commicie `d3d1fb4`
+   (`src/app/page.tsx`), a działająca aplikacja w `1d370cd`
+   (`src/lib/supabase/gate.ts`, `src/app/app/layout.tsx`, `src/app/app/page.tsx`).
+   Regulamin z oznaczeniem „wersja robocza” do czasu zatwierdzenia też jest w `d3d1fb4`
+   (`src/app/regulamin/page.tsx`).
+3. **Skonfiguruj logowanie:** Google i kod z maila. W Supabase ustaw własny SMTP,
+   `Site URL` i `Redirect URLs`, a w szablonach „Confirm signup” i „Magic Link”
+   użyj `{{ .Token }}`. Wbudowana poczta Supabase wysyła maile tylko do zespołu projektu.
+4. **Nadaj pierwszego administratora** w SQL Editorze:
 
-```bash
-npx supabase link --project-ref <REF>
-npx supabase db push
-```
+   ```sql
+   update profiles set role = 'admin', status = 'approved'
+   where email = 'adres@samorzad.ue.wroc.pl';
+   ```
 
-Każdą migrację stosuj w **obu** projektach: głównym i testowym.
-
-Nową migrację twórz przez `npx supabase migration new <nazwa>`, ale **sprawdź
-wygenerowaną nazwę, zanim cokolwiek w niej napiszesz**. CLI bierze bieżący czas
-UTC, a pierwsza migracja dostała znacznik wpisany z ręki (`20260915120000`),
-wyprzedzający czas realny — przez kilka godzin doby `migration new` produkuje więc
-nazwę *wcześniejszą* niż to, co już jest zastosowane. Przemianuj plik, jeśli tak
-wyjdzie; kolejność decyduje o tym, czy migracja zastanie typy i tabele, na których
-stoi.
-
-Jeśli `db push` odbije się od `must be owner of table objects`, znaczy to, że
-migracja zakłada polityki na `storage.objects`, do których rola migrująca nie ma
-praw. Załóż je wtedy ręcznie w panelu (Storage → Policies), **nie usuwając** ich
-z pliku — kolejny projekt odtwarzany od zera ma je dostać automatycznie.
-
-## Wdrożenie
-
-```bash
-npx vercel --prod
-```
-
-Zmienne środowiskowe siedzą w Vercelu (`vercel env ls`), nie w repo. Po zmianie
-adresu produkcyjnego trzeba go dopisać w Supabase → **Authentication → URL
-Configuration** (`Site URL` oraz `Redirect URLs`) — inaczej kody OTP z produkcji
-odbijają.
-
-`SUPABASE_SERVICE_ROLE_KEY` celowo nie jest jeszcze w Vercelu. Dochodzi w planie
-08 razem z SMS-ami; wcześniej byłby tam ostrym nożem bez zastosowania.
-
-### Pierwszy admin trzeba założyć ręcznie
-
-Nie ma ścieżki, którą ktokolwiek zostałby adminem sam z siebie — i to jest
-zamierzone. Zaraz po pierwszym wdrożeniu wykonaj w SQL Editorze:
-
-```sql
-update profiles
-set role = 'admin', status = 'approved'
-where email = 'twoj.adres@samorzad.ue.wroc.pl';
-```
-
-**Oba pola naraz.** Bramka sprawdza `status` przed `role`, więc admin ze statusem
-`pending` odbija się na `/rejestracja` dokładnie tak jak każdy inny — i nie ma jak
-zaakceptować ani siebie, ani nikogo innego.
-
-## Brama wejściowa
-
-Uczestnik ze statusem innym niż `approved` widzi wyłącznie `/rejestracja`:
-formularz z imieniem, telefonem, zgodą SMS, uwagami dietetycznymi i zdjęciem
-potwierdzenia przelewu. Zdjęcie jest kompresowane w przeglądarce przed wysyłką,
-a Tesseract.js wyciąga z niego tekst i liczy trafienia słów kluczowych.
-
-**OCR jest podpowiedzią, nie sędzią.** Jego awaria nie blokuje zgłoszenia —
-`przeczytajDowod` zwraca wtedy `null`, a kolejka admina pokazuje wprost, że
-rozpoznanie się nie powiodło. Kwota nie jest nigdzie weryfikowana; bramką jest
-człowiek patrzący na oryginał.
-
-Dowody przelewu leżą w prywatnym buckecie `proofs` i widzi je **wyłącznie admin**,
-przez podpisane URL-e ważne godzinę. Autor zgłoszenia też ich nie pobierze — to
-dane finansowe, a swoje zdjęcie widział przed wysłaniem.
-
-Akceptacja idzie przez funkcję `review_registration` (`SECURITY DEFINER`), bo
-granty kolumnowe blokują `profiles.status` i `profiles.team_id` nawet adminowi.
-Funkcja jest jedyną drogą zmiany tych pól i sama sprawdza uprawnienia, bo
-`SECURITY DEFINER` omija RLS.
-
-## Logowanie
-
-Apka loguje kodem OTP (`verifyOtp`), nie magic linkiem. Supabase wysyła jedno
-i drugie tym samym mailem, ale **domyślne szablony renderują wyłącznie
-`{{ .ConfirmationURL }}`** — trzeba je podmienić na `{{ .Token }}`
-w Authentication → Emails → Templates.
-
-Szablony są dwa i oba mają znaczenie: **Confirm signup** idzie przy pierwszym
-logowaniu (konto powstaje dopiero wtedy), **Magic Link** przy każdym kolejnym.
-Poprawienie jednego sprawia, że błąd wraca za drugim razem.
-
-`Site URL` w Authentication → URL Configuration musi wskazywać na produkcję.
-Zostawiony na `http://localhost:3000` wysyła ludziom linki w pustkę.
-
-### Wbudowany mailer Supabase nie nadaje się do tej apki
-
-Dwa ograniczenia, z których drugie jest blokujące: **2 maile na godzinę** oraz
-**wysyłka wyłącznie na adresy członków zespołu projektu** — każdy inny odbiorca
-dostaje `Email address not authorized` i mail nie wychodzi wcale.
-
-Oznacza to, że logowanie działa tylko właścicielowi projektu. Zanim ktokolwiek
-poza tobą spróbuje wejść, musi stać custom SMTP (Authentication → SMTP Settings);
-limit rośnie wtedy do 30/h i jest regulowany w Authentication → Rate Limits.
-
-## Architektura w trzech zdaniach
-
-Saldo punktów nigdy nie jest kolumną — to zawsze `SUM(delta)` z `points_ledger`,
-tabeli tylko do dopisywania, do której RLS wpuszcza `INSERT` wyłącznie adminowi.
-Pozostałe źródła punktów piszą przez funkcje `SECURITY DEFINER`, więc nie istnieje
-ścieżka pozwalająca uczestnikowi dosypać sobie punkty z konsoli przeglądarki.
-Dostęp bramkuje `src/proxy.ts` na podstawie `profiles.status`, ale prawdziwą
-blokadą jest RLS — bramka to wygoda nawigacyjna, nie zabezpieczenie.
-
-## Stack
-
-Next.js 16 · Supabase · Tailwind v4 · Tesseract.js · Vitest · Vercel
-
-W Next 16 `middleware.ts` nazywa się `proxy.ts` i przy katalogu `src/` **musi**
-leżeć w `src/proxy.ts`. W korzeniu repo build przechodzi bez ostrzeżenia,
-a bramka po prostu nie działa. Sygnał, że jest podpięta: linia
-`ƒ Proxy (Middleware)` w tabeli tras po `npm run build`.
-
-## Lokalizacja
-
-Projekt mieszka w `D:\Projects\jwk26`. Został przeniesiony z `C:\Users\...\Downloads`,
-bo dysk C: zapełnił się do zera i build przestawał zapisywać cache.
+5. **Zmień treści:** daty, miejsce, cenę, regulamin, politykę prywatności i partnerów.
+   Otwarte pytania prawne są w [`docs/formalnosci.md`](docs/formalnosci.md).
+6. **Zaplanuj miejsce na pliki.** W 2026 zdjęcia i filmy zajęły 1,4 GB, a darmowy
+   plan Supabase ma 1 GB. Po przekroczeniu limitu zablokował całą bazę, więc
+   ogranicz filmy albo wykup wyższy plan i pobierz dane zaraz po Wyjeździe.

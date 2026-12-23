@@ -8,9 +8,9 @@
 
 **Tech Stack:** Next.js 16, TypeScript, Supabase (Postgres + Storage), Tesseract.js 7, browser-image-compression 2, Tailwind CSS v4, Vitest.
 
-**Spec:** `docs/superpowers/specs/2026-09-14-sekta-wyjazdowa-design.md` — §9 krok 2, decyzja D4, §5 („Dowody przelewu widzi wyłącznie admin"), §6 przepływ „Wejście".
+**Spec:** `docs/specyfikacje/2026-09-14-sekta-wyjazdowa-design.md` — §9 krok 2, decyzja D4, §5 („Dowody przelewu widzi wyłącznie admin"), §6 przepływ „Wejście".
 
-**Poprzedni plan:** `docs/superpowers/plans/2026-09-15-01-fundament.md`
+**Poprzedni plan:** `docs/plany/2026-09-15-01-fundament.md`
 
 ---
 

@@ -8,7 +8,7 @@
 
 **Tech Stack:** Next.js (wersja z repo — przed kodem przeczytaj `node_modules/next/dist/docs/` wg AGENTS.md), Supabase (Postgres, RLS, RPC, Storage, Realtime, pg_cron), vitest (`tests/db`, helpery w `tests/helpers/supabase.ts`).
 
-**Spec:** `docs/superpowers/specs/2026-10-22-licytacje-design.md`
+**Spec:** `docs/specyfikacje/2026-10-22-licytacje-design.md`
 
 ## Global Constraints
 

@@ -49,3 +49,6 @@ supabase/.temp/
 
 # Makiety z brainstormingu (lokalny podgląd)
 .superpowers/
+
+# Lokalne ustawienia Claude Code (uprawnienia, ścieżki z tego komputera)
+.claude/

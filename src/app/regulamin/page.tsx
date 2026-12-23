@@ -1,8 +1,6 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
 import { OSWIADCZENIE_SZKODY, WERSJA_ZGOD } from "@/lib/zapisy/zgody";
 import { regulaminDoWyswietlenia } from "@/lib/regulamin";
-import { wczytajOdslony } from "@/lib/odslony";
 
 // `description` nadpisany osobno - bez tego strona dziedziczyłaby po
 // `layout.tsx` opis napisany z myślą o mrocznej apce.
@@ -19,22 +17,12 @@ export const viewport = {
  * Regulamin wyjazdu. Trasa publiczna i osobna od landingu, żeby dało się ją
  * zlinkować wprost - z formularza zapisów albo komuś, kto pyta, na co się pisze.
  *
- * Baner „wersja robocza" zależy od `regulamin_zatwierdzony` w app_settings
- * (D8 speca zapisów). Anonim czyta tę flagę dzięki polityce settings_read_public.
- * Błąd odczytu zostawia baner: lepiej pokazać ostrzeżenie za dużo niż
- * udawać moc obowiązującą, której nie ma.
+ * Bez zapytań do bazy (2026-12-24): Wyjazd się odbył, a regulamin obowiązywał.
+ * Wcześniej flaga `regulamin_zatwierdzony` sterowała banerem „wersja robocza”
+ * i zablokowana baza pokazywała go mimo zatwierdzenia. Baner: historia gita.
  */
-export default async function RegulaminPage() {
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("app_settings")
-    .select("value")
-    .eq("key", "regulamin_zatwierdzony")
-    .maybeSingle();
-  const zatwierdzony = data?.value === true;
-  // Przed odsłoną ośrodka § 1 ust. 3 nie podaje miejsca (spec landingu).
-  const odslony = await wczytajOdslony(supabase);
-  const paragrafy = regulaminDoWyswietlenia(odslony.osrodek.odsloniete);
+export default function RegulaminPage() {
+  const paragrafy = regulaminDoWyswietlenia(true);
 
   return (
     <>
@@ -53,15 +41,6 @@ export default async function RegulaminPage() {
         Regulamin Jesiennego Wyjazdu Komisji 2026
       </h1>
       <p className="mt-1 text-xs text-jesien-kora">Wersja z {WERSJA_ZGOD}</p>
-
-      {!zatwierdzony && (
-        <div className="mt-5 rounded-md border border-jesien-dynia/50 bg-jesien-dynia/10 p-4 text-sm leading-relaxed text-jesien-atrament">
-          <strong className="text-jesien-rdza">Wersja robocza.</strong> Ten
-          dokument czeka na zatwierdzenie przez zarząd Samorządu Studenckiego
-          i dziś nie ma mocy obowiązującej - traktuj go jako zapowiedź
-          ostatecznych zasad, nie gotowy regulamin.
-        </div>
-      )}
 
       <article className="mt-8 grid max-w-[65ch] gap-8 text-sm leading-relaxed text-jesien-kora">
         {paragrafy.map((p) => (

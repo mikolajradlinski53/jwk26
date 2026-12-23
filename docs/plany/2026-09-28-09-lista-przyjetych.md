@@ -8,7 +8,7 @@
 
 **Tech Stack:** Next.js 16.3.5 (App Router), Supabase, Vitest.
 
-**Spec:** `docs/superpowers/specs/2026-09-28-mapa-mechanizmow-design.md` §3 „09".
+**Spec:** `docs/specyfikacje/2026-09-28-mapa-mechanizmow-design.md` §3 „09".
 
 ---
 

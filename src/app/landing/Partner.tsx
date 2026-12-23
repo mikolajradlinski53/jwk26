@@ -15,7 +15,7 @@ const POZOSTALI = [
 
 export function Partner() {
   return (
-    <section aria-label="Partnerzy Wyjazdu" className="bg-jesien-tlo px-4 pb-8 pt-2">
+    <section aria-label="Partnerzy Wyjazdu" className="bg-jesien-tlo px-4 pb-12 pt-10">
       <div className="mx-auto grid max-w-md justify-items-center gap-4">
         <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-jesien-rdza">Partnerzy Wyjazdu</p>
         <a

@@ -8,7 +8,7 @@
 
 **Tech Stack:** Next 16 (App Router, `proxy.ts`), Supabase (Postgres, RLS, pg_net/push przez `powiadomienia`), Vitest (testy bazy na projekcie `jwk26_test`), Tailwind v4.
 
-**Spec:** `docs/superpowers/specs/2026-10-09-druzyny-kapitan-nazwa-design.md`
+**Spec:** `docs/specyfikacje/2026-10-09-druzyny-kapitan-nazwa-design.md`
 
 ## Global Constraints
 

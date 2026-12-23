@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Zakryć na landingu ośrodek, cenę i zapisy do dat z Ustawień (treść nie wychodzi z bazy przed czasem) i uporządkować treści według wariantu B ze specu `docs/superpowers/specs/2026-09-29-landing-finalizacja-design.md` (sekcje 1 i 2).
+**Goal:** Zakryć na landingu ośrodek, cenę i zapisy do dat z Ustawień (treść nie wychodzi z bazy przed czasem) i uporządkować treści według wariantu B ze specu `docs/specyfikacje/2026-09-29-landing-finalizacja-design.md` (sekcje 1 i 2).
 
 **Architecture:** Decyzję „odsłonięte / zakryte” podejmuje baza (`odsloniete()`), a polityki RLS na `app_settings` same odcinają miejsce i dane przelewu przed czasem — landing dostaje pustkę, zanim cokolwiek wyrenderuje. Strona serwerowa czyta stan odsłon jednym RPC (`odslony()`), zakryte sekcje renderuje jako rozmytą atrapę z licznikiem; klientowy licznik na zerze woła `router.refresh()`. Treści (tury, FAQ, plan z harmonogramu, dokumenty, stopka) to przebudowa istniejących komponentów w `src/app/landing/`.
 

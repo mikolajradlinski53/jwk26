@@ -1,7 +1,7 @@
 # Obróbka grafik
 
 Jednorazowe narzędzia do przygotowania grafik z Higgsfielda (spec wyglądu,
-`docs/superpowers/specs/2026-09-28-wyglad-design.md`, §4). Każde uruchamia
+`docs/specyfikacje/2026-09-28-wyglad-design.md`, §4). Każde uruchamia
 Chrome'a przez playwright-core i robi pracę na canvasie.
 
 | Skrypt | Co robi | Przykład |

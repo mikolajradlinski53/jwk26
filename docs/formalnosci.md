@@ -5,7 +5,7 @@ prowadzić legalnie i bez niespodzianek. Uzupełniana przy każdym planie.
 Punkty oznaczone ⚖️ to pytania do działu prawnego UEW — lista je zgłasza,
 niczego nie rozstrzyga.
 
-Stan na 2026-09-29.
+Stan na 2026-09-29. **Projekt zakończony (grudzień 2026) - lista nie jest już uzupełniana.**
 
 ## Dokumenty dla uczestników
 
@@ -13,7 +13,7 @@ Stan na 2026-09-29.
 |---|---|---|---|
 | 1 | **Regulamin wyjazdu** (`/regulamin`) | pełna treść § 1–22 od wersji zgód `2026-09-29.1` (`src/lib/regulamin.ts`), z nowym § 19 o aplikacji i treściach; `regulamin_zatwierdzony = false` blokuje otwarcie zapisów | zatwierdzenie przez Samorząd i dział prawny, potem przełącznik w panelu (Zapisy) |
 | 2 | **Klauzula informacyjna RODO (art. 13)** przy zapisach | jest, wersja zgód `2026-09-28.2` (dopisany Google jako podmiot przetwarzający) | przegląd przez dział prawny; w repo nie piszemy, że ktokolwiek ją zatwierdził |
-| 3 | **Polityka prywatności całej apki** | **brak** — klauzula przy zapisach opisuje tylko zgłoszenie | trzeba objąć: logowanie Google, zdjęcia w bingo i feedzie, głosy w gossipach (anonimowość wobec uczestników, nie wobec administratora), historia gier w kasynie, subskrypcje push, ranking, logi Vercela/Supabase, okresy przechowywania |
+| 3 | **Polityka prywatności całej apki** | jest od 2026-09-29 (`/prywatnosc`, treść w `src/lib/prywatnosc.ts`) | aktualizowana 2026-10-11 o analitykę bez ciasteczek |
 | 4 | **Obowiązek informacyjny wobec osoby ICE (art. 14)** | jest w specu zapisów | — |
 | 5 | **Zgoda na dane zdrowotne (art. 9)** — dieta, alergie, choroby | jest, z retencją (`sprzataj-dane`, pg_cron) | sprawdzić po wyjeździe `cron.job_run_details` (następnego dnia i 9.11.2026) |
 | 6 | **Zgoda na wizerunek** | jest, jedna i zbiorcza | ⚖️ feed pokazuje zdjęcia z bingo, na których mogą być osoby bez zgody — potrzebna zasada moderacji (admin nie akceptuje takich zdjęć albo je ukrywa) i zdanie o tym w regulaminie |
