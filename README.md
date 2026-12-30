@@ -25,8 +25,9 @@ Uniwersytetu Ekonomicznego we Wrocławiu (Karpacz, 23-25 października 2026).
 | `/app/admin` | panel dla administratorów, wymaga działającej bazy |
 | pozostałe `/app/*` | przekierowują na `/app` (reguła w `src/lib/supabase/gate.ts`) |
 
-Baza sama usuwa dane w terminach z polityki prywatności: zdjęcia, posty, gossipy
-i punkty po 31 stycznia 2027, zgłoszenia i konta uczestników po 31 grudnia 2027.
+Dane uczestników usunięto z bazy 30 grudnia 2026: zgłoszenia, konta, zdjęcia,
+posty, gossipy i punkty. Zostały konta administratorów, drużyny, zadania bingo
+i ustawienia.
 
 ## Struktura
 
